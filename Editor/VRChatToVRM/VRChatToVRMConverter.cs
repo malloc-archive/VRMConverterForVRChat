@@ -156,9 +156,19 @@ namespace Esperecyan.Unity.VRMConverterForVRChat.VRChatToVRM
 
                 // エクスポート
                 AssetDatabase.SaveAssets();
+                var exportSettings =
+                    ScriptableObject.CreateInstance<VRMExportSettings>();
+
+                exportSettings.UseSparseAccessor = true;
+                exportSettings.OnlyBlendshapePosition = false;
+
                 File.WriteAllBytes(
                     outputPath,
-                    VRMEditorExporter.Export(prefab, meta: null, ScriptableObject.CreateInstance<VRMExportSettings>())
+                    VRMEditorExporter.Export(
+                        prefab,
+                        meta: null,
+                        exportSettings
+                    )
                 );
             }
             catch (Exception exception)
@@ -194,10 +204,17 @@ namespace Esperecyan.Unity.VRMConverterForVRChat.VRChatToVRM
                         return alreadyDuplicatedMaterials[material];
                     }
 
+                  
+                    
                     var newMaterial = Object.Instantiate(material);
                     newMaterial.name = material.name;
-
                     var shaderName = material.shader.name.ToLower();
+
+                    // [ADD] Read lilToon settings before shader replacement
+                    bool disableEmission =
+                        material.HasProperty("_UseEmission") &&
+                        material.GetFloat("_UseEmission") == 0f;
+
                     if (shaderName.Contains("unlit"))
                     {
                         newMaterial.shader = Shader.Find("UniGLTF/UniUnlit");
@@ -205,8 +222,24 @@ namespace Esperecyan.Unity.VRMConverterForVRChat.VRChatToVRM
                     else if (shaderName.Contains("toon"))
                     {
                         newMaterial.shader = Shader.Find("VRM/MToon");
+
+                        // [ADD] Fix unintended emission
+                        if (disableEmission &&
+                            newMaterial.HasProperty("_EmissionColor"))
+                        {
+                            newMaterial.SetColor("_EmissionColor", Color.black);
+                        }
+
+                        // Disable MToon rim lighting after toon shader conversion.
+                        // lilToon rim settings are not directly equivalent to MToon.
+                        if (newMaterial.HasProperty("_RimColor"))
+                        {
+                            newMaterial.SetColor("_RimColor", Color.black);
+                        }
                     }
+
                     newMaterial.renderQueue = material.renderQueue;
+
 
                     return alreadyDuplicatedMaterials[material]
                         = Duplicator.CreateObjectToFolder(newMaterial, temporaryPrefabPath);
