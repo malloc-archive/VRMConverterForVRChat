@@ -1,0 +1,127 @@
+{
+  "name": "malloc-archive VRM Converter for VRChat (unofficial fork)",
+  "id": "io.github.malloc-archive.vrm-converter.registry",
+  "url": "https://raw.githubusercontent.com/malloc-archive/VRMConverterForVRChat/vpm/index.json",
+  "author": "malloc-archive",
+  "packages": {
+    "jp.pokemori.vrm-converter-for-vrchat": {
+      "versions": {
+        "41.5.3": {
+          "name": "jp.pokemori.vrm-converter-for-vrchat",
+          "version": "41.5.3",
+          "displayName": "VRM Converter for VRChat (malloc-archive fork)",
+          "description": "Unityのエディタ拡張です。次の3つのツールが含まれています。\n\n• VRMプレハブをVRChat用アバターへ変換\n• VRChat用アバターをVRMへ変換\n• メッシュ・サブメッシュの結合\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nThis is the Unity Editor extension. This includes the following three tools\n\n• Convert VRM prefab to VRChat avatar\n• Convert VRChat avatar to VRM\n• Merge meshes and submeshes\n\nUnofficial fork: sparse blend shape export and toon emission/rim lighting fixes. Based on 41.5.2.",
+          "unity": "2022.3",
+          "documentationUrl": "https://pokemori.booth.pm/items/1025226",
+          "changelogUrl": "https://github.com/malloc-archive/VRMConverterForVRChat/blob/master/README.md",
+          "license": "MPL-2.0",
+          "licensesUrl": "https://pokemori.booth.pm/items/1025226",
+          "dependencies": {
+            "com.vrchat.avatars": "3.5.0",
+            "com.vrmc.univrm": "0.128.1",
+            "jp.pokemori.univrm-extensions": "10.4.0"
+          },
+          "author": {
+            "name": "100の人",
+            "url": "https://github.com/esperecyan"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": "^3.5.0",
+            "com.vrmc.univrm": "0.128.1",
+            "jp.pokemori.univrm-extensions": "10.4.0"
+          },
+          "legacyFolders": {
+            "Assets/VRMConverterForVRChat": "54e219ee282743b42a5458f893e59b7e"
+          },
+          "url": "https://raw.githubusercontent.com/malloc-archive/VRMConverterForVRChat/vpm/packages/jp.pokemori.vrm-converter-for-vrchat-41.5.3.zip",
+          "zipSHA256": "313cfc6d1ab4624efb84571ada5a9ddf37d6c738f012dd2e4d3b463f374be1b6"
+        }
+      }
+    },
+    "com.vrmc.gltf": {
+      "versions": {
+        "0.128.1": {
+          "name": "com.vrmc.gltf",
+          "version": "0.128.1",
+          "displayName": "UniGLTF",
+          "description": "GLTF importer and exporter",
+          "unity": "2021.3",
+          "author": {
+            "name": "VRM Consortium"
+          },
+          "dependencies": {
+            "com.unity.modules.animation": "1.0.0"
+          },
+          "vpmDependencies": {},
+          "legacyFolders": {
+            "Assets/UniGLTF": "49e44e391b2db4e41bd32306cf7c7af5",
+            "Assets/MeshUtility": "f11c20c3f50e40b4f8f6259f8e0886e0",
+            "Assets/VRMShaders": "503ae90aee4d0224db69e4e74762223b"
+          },
+          "legacyFiles": {
+            "CombineMeshesAndSubMeshes.cs": null
+          },
+          "legacyPackages": [
+            "com.vrmc.vrmshaders"
+          ],
+          "zipSHA256": "7a06fb8ce534c792b851969fd337d2f85091313ad0371cf3966bf2650e910b61",
+          "url": "https://esperecyan.github.io/VRMConverterForVRChat/packages/com.vrmc.gltf-0.128.1.zip"
+        }
+      }
+    },
+    "com.vrmc.univrm": {
+      "versions": {
+        "0.128.1": {
+          "name": "com.vrmc.univrm",
+          "version": "0.128.1",
+          "displayName": "VRM",
+          "description": "VRM importer",
+          "unity": "2021.3",
+          "author": {
+            "name": "VRM Consortium"
+          },
+          "dependencies": {
+            "com.vrmc.gltf": "0.128.1",
+            "com.unity.ugui": "1.0.0"
+          },
+          "vpmDependencies": {
+            "com.vrmc.gltf": "0.128.1"
+          },
+          "legacyFolders": {
+            "Assets/VRM": "75d26f96621a132458dec4d8f64e1e38"
+          },
+          "zipSHA256": "f75138a3cfcf1f858f247c5c04692acee7d00b6d4123d954dfceb752fed06ff8",
+          "url": "https://esperecyan.github.io/VRMConverterForVRChat/packages/com.vrmc.univrm-0.128.1.zip"
+        }
+      }
+    },
+    "jp.pokemori.univrm-extensions": {
+      "versions": {
+        "10.4.0": {
+          "name": "jp.pokemori.univrm-extensions",
+          "version": "10.4.0",
+          "displayName": "UniVRMExtensions",
+          "description": "Unity Editor extensions for VRM.",
+          "unity": "2021.3",
+          "documentationUrl": "https://pokemori.booth.pm/items/1788660",
+          "license": "MIT",
+          "author": {
+            "name": "100の人",
+            "url": "https://github.com/esperecyan"
+          },
+          "dependencies": {
+            "com.vrmc.univrm": "0.128.1"
+          },
+          "vpmDependencies": {
+            "com.vrmc.univrm": "^0.128.1"
+          },
+          "legacyFolders": {
+            "Assets/UniVRMExtensions": "e4cdf3f26989d1a4fbf16af3cd93ac84"
+          },
+          "zipSHA256": "527e49dc433c5c2bbd284b537bcdcb940bda2c013070708f0cdb67b68bf6ff25",
+          "url": "https://esperecyan.github.io/VRMConverterForVRChat/packages/jp.pokemori.univrm-extensions-10.4.0.zip"
+        }
+      }
+    }
+  }
+}
