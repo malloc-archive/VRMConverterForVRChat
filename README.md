@@ -9,7 +9,26 @@ Based on [esperecyan/VRMConverterForVRChat](https://github.com/esperecyan/VRMCon
 - Respect disabled lilToon emission when replacing toon shaders with MToon.
 - Disable rim lighting on newly converted MToon materials to avoid excessive brightness caused by incompatible rim settings. Existing supported MToon materials are left unchanged.
 
-## Installation
+## Installation with VRChat Creator Companion (VCC)
+
+**Unofficial VPM release: 41.5.3 (based on upstream 41.5.2).**
+
+Repository URL: [`https://raw.githubusercontent.com/malloc-archive/VRMConverterForVRChat/vpm/index.json`](https://raw.githubusercontent.com/malloc-archive/VRMConverterForVRChat/vpm/index.json)
+
+1. Open VCC and go to **Settings > Packages > Add Repository**.
+2. Paste the repository URL above and confirm the addition.
+3. Open **Manage Project** for your Unity project and select version **41.5.3** of **VRM Converter for VRChat (malloc-archive fork)**. This fork uses the original package ID, so it replaces the original package rather than installing alongside it.
+4. If necessary, select the version explicitly in the version dropdown. The repository lists compatible UniVRM 0.128.1, UniGLTF 0.128.1 and UniVRMExtensions 10.4.0 from upstream; VRChat SDK dependencies come from the official VRChat repository.
+
+VCC deep link (paste into a browser or Windows Run if custom URI links are blocked on GitHub):
+
+```text
+vcc://vpm/addRepo?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmalloc-archive%2FVRMConverterForVRChat%2Fvpm%2Findex.json
+```
+
+[Download the VPM ZIP directly](https://raw.githubusercontent.com/malloc-archive/VRMConverterForVRChat/vpm/packages/jp.pokemori.vrm-converter-for-vrchat-41.5.3.zip). The listing and ZIP are hosted on the [`vpm` branch](https://github.com/malloc-archive/VRMConverterForVRChat/tree/vpm). The original source remains on `master`. The VCC installation path itself has not yet been tested in a live Unity/VCC environment.
+
+## Manual installation
 
 For an existing VRM Converter for VRChat 41.5.2 installation, back up and replace [VRChatToVRMConverter.cs](Editor/VRChatToVRM/VRChatToVRMConverter.cs) under `Packages/jp.pokemori.vrm-converter-for-vrchat/Editor/VRChatToVRM/` with the modified file from this repository. Package updates may overwrite local changes.
 
